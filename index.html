@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privora — Digital Privacy & Legal Awareness</title>
+  <style>
+    :root {
+      --bg: #0b1f24;
+      --bg-mid: #12383d;
+      --card: #143137;
+      --primary: #2ec4b6;
+      --primary-light: #7ee8d8;
+      --text: #eef7f6;
+      --muted: #a9c7c5;
+      --border: rgba(255,255,255,0.1);
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; background: linear-gradient(135deg, var(--bg), var(--bg-mid), #0e2a2f); color: var(--text); min-height: 100vh; }
+    .container { max-width: 960px; margin: 0 auto; padding: 20px; }
+    .center { max-width: 440px; margin: 48px auto; }
+    .card { background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: 20px; padding: 24px; backdrop-filter: blur(10px); margin-bottom: 16px; }
+    .logo { width: 64px; height: 64px; border-radius: 18px; background: var(--primary); color: #082022; display: grid; place-items: center; font-size: 30px; font-weight: 900; margin: 0 auto 12px; }
+    h1, h2, h3 { margin: 0 0 8px; }
+    .muted { color: var(--muted); }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 6px; }
+    input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,0.07); color: #fff; font-size: 14px; }
+    button { cursor: pointer; border: none; border-radius: 12px; padding: 12px 18px; font-weight: 700; font-size: 14px; transition: .15s; }
+    .btn-primary { background: var(--primary); color: #082022; width: 100%; margin-top: 16px; }
+    .btn-danger { background: #d94a4a; color: #fff; }
+    .nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .nav button { background: rgba(255,255,255,0.08); color: var(--text); }
+    .nav button.active { background: var(--primary); color: #082022; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .topic { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 16px; padding: 16px; cursor: pointer; }
+    .topic:hover { border-color: var(--primary); }
+    .badge { display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 99px; background: rgba(46,196,182,0.2); color: var(--primary-light); font-weight: 700; margin-bottom: 6px; }
+    .hidden { display: none; }
+    .check-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-bottom: 1px solid var(--border); }
+    .progress { height: 10px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+    .progress > div { height: 100%; background: var(--primary); transition: width .2s; }
+    .helpline { background: rgba(46,196,182,0.15); border: 1px solid rgba(46,196,182,0.35); padding: 12px 16px; border-radius: 14px; margin-bottom: 16px; font-weight: 600; }
+    .quiz-opt { width: 100%; text-align: left; margin-bottom: 8px; background: rgba(255,255,255,0.07); color: #fff; }
+  </style>
+</head>
+<body>
+  <div id="auth-view" class="center">
+    <div style="text-align:center; margin-bottom:20px;">
+      <div class="logo">P</div>
+      <h1>Privora</h1>
+      <div class="muted">Digital privacy, made simple.</div>
+    </div>
+    <div class="card">
+      <h2>Create your private account</h2>
+      <div class="muted" style="font-size:13px;">Your identity, protected by design.</div>
+      <label>Username</label><input id="u" placeholder="Choose a username" />
+      <label>Email address</label><input id="e" type="email" placeholder="you@example.com" />
+      <label>Password</label><input id="p" type="password" placeholder="Create a strong password" />
+      <label>Confirm password</label><input id="c" type="password" placeholder="Re-enter your password" />
+      <button class="btn-primary" onclick="login()">Get started →</button>
+      <div id="auth-err" style="color:#ff8a80; font-size:13px; margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <div id="app-view" class="container hidden">
+    <header style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="logo" style="width:40px; height:40px; font-size:20px; margin:0; border-radius:12px;">P</div>
+        <div>
+          <strong style="font-size:20px;">Privora</strong>
+          <div class="muted" style="font-size:12px;">Digital Privacy & Legal Awareness</div>
+        </div>
+      </div>
+      <button class="btn-danger" onclick="logout()">Secure Logout</button>
+    </header>
+
+    <div class="helpline">🛡️ Emergency Cybercrime Helpline in India: Call <strong>1930</strong> or visit <strong>cybercrime.gov.in</strong></div>
+
+    <div class="nav">
+      <button class="active" onclick="showTab('home', this)">Home</button>
+      <button onclick="showTab('dashboard', this)">Privacy & Laws</button>
+      <button onclick="showTab('checklist', this)">Checklist</button>
+      <button onclick="showTab('quiz', this)">Quiz</button>
+      <button onclick="showTab('reminders', this)">Daily Reminders</button>
+      <button onclick="showTab('faq', this)">FAQ & About</button>
+    </div>
+
+    <div id="tab-home">
+      <div class="card">
+        <h2>Welcome to Privora</h2>
+        <p class="muted">Explore your digital privacy rights, Indian cyber laws (IT Act 2000 & DPDP Act 2023), fraud prevention, and interactive safety tools.</p>
+      </div>
+      <div class="grid" id="home-grid"></div>
+    </div>
+
+    <div id="tab-dashboard" class="hidden">
+      <div id="topic-list" class="grid"></div>
+      <div id="topic-detail" class="card hidden"></div>
+    </div>
+
+    <div id="tab-checklist" class="hidden">
+      <div class="card">
+        <h3 id="chk-title">Security Progress: 0 / 7</h3>
+        <div class="progress"><div id="chk-bar" style="width:0%"></div></div>
+      </div>
+      <div class="card" id="chk-list"></div>
+    </div>
+
+    <div id="tab-quiz" class="hidden">
+      <div class="card" id="quiz-box"></div>
+    </div>
+
+    <div id="tab-reminders" class="hidden">
+      <div class="card" id="rem-list"></div>
+    </div>
+
+    <div id="tab-faq" class="hidden">
+      <div class="card">
+        <h3>About Privora</h3>
+        <p class="muted">Privora is a privacy-first digital privacy & legal awareness app with zero tracking and zero data selling.</p>
+        <h3>FAQ</h3>
+        <p><strong>Where do I report cybercrime in India?</strong><br/>Call 1930 or visit cybercrime.gov.in.</p>
+        <p><strong>What is the DPDP Act 2023?</strong><br/>India's Digital Personal Data Protection Act regulating how personal data is collected and protected.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const topics = [
+      ['Rights', 'Basic Digital Privacy Rights', 'Know, consent, correct, erase, and withdraw consent for your personal data.'],
+      ['Safety', 'Protect Personal Information Online', 'Never share OTPs/PINs, review app permissions, use 2FA, and keep devices updated.'],
+      ['Legal', 'Important Cyber Laws in India', 'IT Act 2000 (Sections 43, 66, 66C, 66D) and DPDP Act 2023.'],
+      ['Safety', 'Simple Internet Safety Guidelines', 'Use HTTPS, avoid banking on public Wi-Fi, and use official app stores.'],
+      ['Awareness', 'Common Cybercrimes & Prevention', 'Guard against phishing, ransomware, UPI scams, and cyberbullying.'],
+      ['Awareness', 'Identify & Avoid Online Fraud', 'Never scan QR codes to receive money or install remote access apps for strangers.'],
+      ['Security', 'Creating Strong Passwords', 'Use 12–16+ unique characters per account and enable 2FA everywhere.'],
+      ['Safety', 'Social Media Privacy Protection', 'Lock profiles, hide contact details, and turn off live location tagging.'],
+      ['Awareness', 'Identify Fake Links & Messages', 'Check for lookalike domains, long-press URLs, and avoid unknown short links.'],
+      ['Security', 'Identity Theft & Prevention', 'Use Masked Aadhaar, shred statements, and monitor bank alerts.'],
+      ['Legal', 'India DPDP Act 2023', 'Mandates informed consent, children\'s data protection, and penalties up to ₹250 crore.'],
+      ['Rights', 'Why Permission (Consent) Matters', 'Protects user autonomy and limits data collection to stated purposes.'],
+      ['Legal', 'Basic Legal Rights (Article 21)', 'Privacy is a Fundamental Right guaranteed under the Indian Constitution.'],
+      ['Legal', 'Reporting Cybercrime', 'Call 1930, file at cybercrime.gov.in, save screenshots, and alert your bank.'],
+    ];
+
+    const checklist = [
+      'Enable Two-Factor Authentication (2FA)',
+      'Use unique, strong passwords',
+      'Review app permissions',
+      'Lock social media profiles',
+      'Update phone OS & apps',
+      'Avoid public Wi-Fi for banking',
+      'Bookmark helpline 1930'
+    ];
+
+    const quiz = [
+      { q: 'Which helpline number is for financial cyber fraud in India?', o: ['100', '1930', '1098', '181'], a: 1 },
+      { q: 'Which Article recognizes the Right to Privacy in India?', o: ['Article 14', 'Article 19', 'Article 21', 'Article 32'], a: 2 },
+      { q: 'Do you need a UPI PIN to receive money?', o: ['Yes', 'No, never'], a: 1 }
+    ];
+    let qi = 0, qs = 0;
+
+    function login() {
+      const u = document.getElementById('u').value.trim();
+      const e = document.getElementById('e').value.trim();
+      const p = document.getElementById('p').value;
+      const c = document.getElementById('c').value;
+      if (u.length < 3 || !e.includes('@') || p.length < 8 || p !== c) {
+        document.getElementById('auth-err').textContent = 'Enter a valid username (3+), email, and matching passwords (8+ chars).';
+        return;
+      }
+      document.getElementById('auth-view').classList.add('hidden');
+      document.getElementById('app-view').classList.remove('hidden');
+    }
+
+    function logout() {
+      document.getElementById('app-view').classList.add('hidden');
+      document.getElementById('auth-view').classList.remove('hidden');
+    }
+
+    function showTab(name, btn) {
+      document.querySelectorAll('[id^="tab-"]').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + name).classList.remove('hidden');
+      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    document.getElementById('home-grid').innerHTML = topics.slice(0, 6).map(t =>
+      `<div class="topic" onclick="showTab('dashboard')"><span class="badge">${t[0]}</span><h3>${t[1]}</h3><p class="muted" style="font-size:13px;">${t[2]}</p></div>`
+    ).join('');
+
+    document.getElementById('topic-list').innerHTML = topics.map(t =>
+      `<div class="topic"><span class="badge">${t[0]}</span><h3>${t[1]}</h3><p class="muted" style="font-size:13px;">${t[2]}</p></div>`
+    ).join('');
+
+    function renderChecklist() {
+      document.getElementById('chk-list').innerHTML = checklist.map((c, i) =>
+        `<label class="check-item"><input type="checkbox" style="width:auto;" onchange="updateProg()"/> <span>${c}</span></label>`
+      ).join('');
+    }
+    function updateProg() {
+      const boxes = document.querySelectorAll('#chk-list input');
+      const done = [...boxes].filter(b => b.checked).length;
+      document.getElementById('chk-title').textContent = `Security Progress: ${done} / ${boxes.length}`;
+      document.getElementById('chk-bar').style.width = `${(done / boxes.length) * 100}%`;
+    }
+    renderChecklist();
+
+    function renderQuiz() {
+      const box = document.getElementById('quiz-box');
+      if (qi >= quiz.length) {
+        box.innerHTML = `<h2>Score: ${qs} / ${quiz.length}</h2><button class="btn-primary" onclick="qi=0;qs=0;renderQuiz()">Retake Quiz</button>`;
+        return;
+      }
+      const cur = quiz[qi];
+      box.innerHTML = `<div class="muted">Question ${qi+1} of ${quiz.length}</div><h2 style="margin:8px 0 16px;">${cur.q}</h2>` +
+        cur.o.map((o, i) => `<button class="quiz-opt" onclick="if(${i}===${cur.a})qs++;qi++;renderQuiz()">${o}</button>`).join('');
+    }
+    renderQuiz();
+
+    document.getElementById('rem-list').innerHTML = [
+      'Never share your OTP, UPI PIN, or CVV with anyone.',
+      'Check app permissions weekly and revoke unused access.',
+      'Verify sender URLs before clicking SMS or email links.',
+      'Keep your phone OS and security apps updated.',
+      'Avoid scanning unknown QR codes.'
+    ].map((r, i) => `<div style="padding:10px 0; border-bottom:1px solid var(--border);"><strong>${i+1}.</strong> ${r}</div>`).join('');
+  </script>
+</body>
+</html>
